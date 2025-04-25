@@ -1,0 +1,80 @@
+import matplotlib.pyplot as plt
+
+Data = {}
+x=open("hw2_data.txt","r")
+for line in x:
+  letter = line.strip()
+  Data[letter] = Data.get(letter, 0) + 1
+
+sorted_letters = sorted(Data, key=Data.get, reverse=True)
+sorted_frequencies = [Data[letter] for letter in sorted_letters]
+
+# 繪製直方圖
+plt.figure(figsize=(10, 6))
+plt.bar(sorted_letters, sorted_frequencies)
+plt.xlabel("word")
+plt.ylabel("times")
+plt.title("graph")
+plt.xticks(rotation=90)
+plt.tight_layout()
+plt.show()
+
+print(Data)
+
+
+
+import matplotlib.pyplot as plt
+from collections import Counter
+
+def analyze_letter_frequencies(filename="hw2_data.txt"):
+    """
+    讀取檔案中的英文字母，統計不重複字母數量、每個字母出現次數，
+    並繪製字母出現次數的直方圖。
+
+    Args:
+        filename (str): 包含英文字母的檔案名稱。
+
+    Returns:
+        tuple: 包含不重複字母數量和字母出現次數的字典。
+    """
+    letter_counts = Counter()
+
+    try:
+        with open(filename, 'r') as file:
+            for line in file:
+                letter = line.strip()
+                if letter.isalpha() and len(letter) == 1:
+                    letter_counts[letter] += 1
+    except FileNotFoundError:
+        print(f"錯誤：找不到檔案 '{filename}'。")
+        return None, None
+
+    # 1. 總共有多少個不重複的英文字
+    unique_letter_count = len(letter_counts)
+
+    # 2. 每一個英文字出現次數為何
+    letter_frequency = dict(letter_counts)
+
+    # 3. 畫出類似附件Figure_1.png圖示的直方圖
+    sorted_letters = sorted(letter_frequency, key=letter_frequency.get, reverse=True)
+    sorted_frequencies = [letter_frequency[letter] for letter in sorted_letters]
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(sorted_letters, sorted_frequencies)
+    plt.xlabel("英文字母")
+    plt.ylabel("出現次數")
+    plt.title("英文字母出現次數直方圖")
+    plt.xticks(rotation=90)
+    plt.tight_layout()
+    plt.show()
+
+    return unique_letter_count, letter_frequency
+
+if __name__ == "__main__":
+    unique_count, frequencies = analyze_letter_frequencies()
+
+    if unique_count is not None and frequencies is not None:
+        print(f"總共有 {unique_count} 個不重複的英文字。")
+        print("每個英文字出現次數：")
+        for letter, count in frequencies.items():
+            print(f"{letter}: {count}")
