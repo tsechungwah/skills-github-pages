@@ -1,0 +1,28 @@
+demo = [33, 67, 8, 13, 54, 119, 3, 84, 25, 41]
+
+def Mission(arr, start, end):
+  Pivot = arr[start]
+  Left = start + 1
+  Right = end
+
+  while True:
+    while Left <= Right and arr[Left] <= Pivot:
+      Left = Left + 1
+    while Right >= Left and arr[Right] >= Pivot:
+      Right = Right - 1 
+    if Left > Right:
+      break
+    else:
+      arr[Left], arr[Right] = arr[Right], arr[Left]
+
+  arr[start], arr[Right] = arr[Right], arr[start]
+  return Right
+
+def QuickSort(arr, start, end):
+  if start < end:
+    Pivot = Mission(arr, start, end)
+    QuickSort(arr, start, Pivot - 1)
+    QuickSort(arr, Pivot + 1, end)
+
+print(QuickSort(demo, 0, len(demo) - 1))
+print(demo)
